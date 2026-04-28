@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Military Logistics & Tactical Decision Support System</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>MLBS</h1>
+            <p>Military Logistics</p>
+        </div>
+        
+        <nav class="sidebar-menu">
+            <ul>
+                <li><a href="#" class="menu-item active" data-page="dashboard">📊 Dashboard</a></li>
+                <li><a href="#" class="menu-item" data-page="bases">🏛️ Bases</a></li>
+                <li><a href="#" class="menu-item" data-page="units">🪖 Units</a></li>
+                <li><a href="#" class="menu-item" data-page="missions">🎯 Missions</a></li>
+                <li><a href="#" class="menu-item" data-page="supplies">📦 Supplies</a></li>
+                <li><a href="#" class="menu-item" data-page="threats">⚠️ Threats</a></li>
+                <li><a href="#" class="menu-item" data-page="analytics">📈 Analytics</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>System v1.0</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <div class="header-left">
+                <h2 id="page-title">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <span class="user-info">👤 Admin User</span>
+                <span class="timestamp" id="timestamp"></span>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="content-area">
+            <div id="content-container">
+                <!-- Content will load here dynamically -->
+            </div>
+        </main>
+    </div>
+
+    <!-- PAGES (Hidden initially, loaded via JavaScript) -->
+    
+    <!-- Dashboard Page -->
+    <template id="dashboard-template">
+        <div class="dashboard-grid">
+            <div class="summary-card">
+                <div class="card-icon">🏛️</div>
+                <div class="card-content">
+                    <h3>Total Bases</h3>
+                    <p class="card-number" id="total-bases">0</p>
+                </div>
+            </div>
+            
+            <div class="summary-card">
+                <div class="card-icon">🪖</div>
+                <div class="card-content">
+                    <h3>Total Units</h3>
+                    <p class="card-number" id="total-units">0</p>
+                </div>
+            </div>
+            
+            <div class="summary-card">
+                <div class="card-icon">🎯</div>
+                <div class="card-content">
+                    <h3>Active Missions</h3>
+                    <p class="card-number" id="active-missions">0</p>
+                </div>
+            </div>
+            
+            <div class="summary-card">
+                <div class="card-icon">📦</div>
+                <div class="card-content">
+                    <h3>Supply Items</h3>
+                    <p class="card-number" id="total-supplies">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h3>Recent Missions</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mission ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="recent-missions-table">
+                    <tr>
+                        <td colspan="5" class="no-data">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <!-- Bases Page -->
+    <template id="bases-template">
+        <div class="page-header">
+            <h3>Military Bases Management</h3>
+            <button class="btn btn-primary" id="add-base-btn">+ Add New Base</button>
+        </div>
+
+        <div class="page-content">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Base ID</th>
+                        <th>Base Name</th>
+                        <th>Location</th>
+                        <th>Commander</th>
+                        <th>Units</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="bases-table">
+                    <tr>
+                        <td colspan="6" class="no-data">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Add/Edit Base Form (Hidden) -->
+        <div id="base-form-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Add New Base</h4>
+                    <button class="close-btn" id="close-base-form">&times;</button>
+                </div>
+                <form id="base-form" class="form-grid">
+                    <input type="hidden" id="base-id">
+                    
+                    <div class="form-group">
+                        <label for="base-name">Base Name</label>
+                        <input type="text" id="base-name" placeholder="e.g., Fort Liberty" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="base-location">Location</label>
+                        <input type="text" id="base-location" placeholder="e.g., North Carolina, USA" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="base-commander">Commander Name</label>
+                        <input type="text" id="base-commander" placeholder="e.g., Colonel Smith" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="base-strength">Personnel Strength</label>
+                        <input type="number" id="base-strength" placeholder="e.g., 5000" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save Base</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-base-form">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <!-- Units Page -->
+    <template id="units-template">
+        <div class="page-header">
+            <h3>Military Units</h3>
+            <button class="btn btn-primary" id="add-unit-btn">+ Add New Unit</button>
+        </div>
+
+        <div class="page-content">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Unit ID</th>
+                        <th>Unit Name</th>
+                        <th>Base</th>
+                        <th>Type</th>
+                        <th>Strength</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="units-table">
+                    <tr>
+                        <td colspan="7" class="no-data">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <!-- Missions Page -->
+    <template id="missions-template">
+        <div class="page-header">
+            <h3>Missions</h3>
+            <button class="btn btn-primary" id="add-mission-btn">+ Create Mission</button>
+        </div>
+
+        <div class="page-content">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mission ID</th>
+                        <th>Name</th>
+                        <th>Objective</th>
+                        <th>Status</th>
+                        <th>Start Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="missions-table">
+                    <tr>
+                        <td colspan="6" class="no-data">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <!-- Analytics Page -->
+    <template id="analytics-template">
+        <div class="page-header">
+            <div>
+                <h3>Operations Analytics</h3>
+                <p class="page-subtitle">Key mission and unit summaries powered by SQL JOINs.</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid analytics-cards">
+            <div class="summary-card summary-card-compact">
+                <div class="card-icon">📌</div>
+                <div class="card-content">
+                    <h3>Total Bases</h3>
+                    <p class="card-number" id="analytics-bases">0</p>
+                </div>
+            </div>
+            <div class="summary-card summary-card-compact">
+                <div class="card-icon">🧭</div>
+                <div class="card-content">
+                    <h3>Total Units</h3>
+                    <p class="card-number" id="analytics-units">0</p>
+                </div>
+            </div>
+            <div class="summary-card summary-card-compact">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <h3>Active Missions</h3>
+                    <p class="card-number" id="analytics-active-missions">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-content analytics-section">
+            <h3>Units by Base</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Base</th>
+                        <th>Units</th>
+                        <th>Total Personnel</th>
+                    </tr>
+                </thead>
+                <tbody id="analytics-units-per-base">
+                    <tr>
+                        <td colspan="3" class="no-data">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="page-content analytics-section">
+            <h3>Missions Assigned to Units</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Unit</th>
+                        <th>Base</th>
+                        <th>Mission</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody id="analytics-missions-by-unit">
+                    <tr>
+                        <td colspan="5" class="no-data">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="page-content analytics-section">
+            <h3>Supply Summary</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Total Items</th>
+                        <th>Total Quantity</th>
+                        <th>Low Stock</th>
+                        <th>Min Qty</th>
+                        <th>Max Qty</th>
+                    </tr>
+                </thead>
+                <tbody id="analytics-supply-summary">
+                    <tr>
+                        <td colspan="5" class="no-data">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="page-content analytics-section">
+            <h3>Threat Summary</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Total Threats</th>
+                        <th>Critical</th>
+                        <th>High</th>
+                        <th>Medium</th>
+                        <th>Unresolved</th>
+                    </tr>
+                </thead>
+                <tbody id="analytics-threat-summary">
+                    <tr>
+                        <td colspan="5" class="no-data">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="page-content analytics-section">
+            <h3>SQL Query Usage</h3>
+            <p>The dashboard and modules below use the same query patterns found in your SQL query set: SELECT, JOIN, GROUP BY, INSERT, UPDATE, and DELETE.</p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Query Pattern</th>
+                        <th>App Functions / Sections</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Bases Management</td>
+                        <td>SELECT, INSERT, UPDATE, DELETE</td>
+                        <td>loadBasesData, base CRUD services</td>
+                    </tr>
+                    <tr>
+                        <td>Unit Management</td>
+                        <td>SELECT, JOIN, WHERE, GROUP BY</td>
+                        <td>loadUnitsData, unit CRUD services</td>
+                    </tr>
+                    <tr>
+                        <td>Mission Planning</td>
+                        <td>SELECT, JOIN, WHERE, ORDER BY</td>
+                        <td>loadMissionsData, mission assignment logic</td>
+                    </tr>
+                    <tr>
+                        <td>Supply Tracking</td>
+                        <td>SELECT, SUM, GROUP BY, DELETE</td>
+                        <td>loadSuppliesData, supply inventory services</td>
+                    </tr>
+                    <tr>
+                        <td>Threat Monitoring</td>
+                        <td>SELECT, WHERE, LIKE</td>
+                        <td>loadThreatsData, threat detail display</td>
+                    </tr>
+                    <tr>
+                        <td>Analytics Summary</td>
+                        <td>JOIN, COUNT, AVG, SUM</td>
+                        <td>loadAnalyticsData, summary dashboards</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <!-- Unit Form Modal -->
+    <div id="unit-form-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="unit-form-title">Add New Unit</h4>
+                <button class="close-btn" id="close-unit-form">&times;</button>
+            </div>
+            <form id="unit-form" class="form-grid">
+                <input type="hidden" id="unit-id">
+                <div class="form-group">
+                    <label for="unit-name">Unit Name</label>
+                    <input type="text" id="unit-name" placeholder="e.g., 1st Infantry Regiment" required>
+                </div>
+                <div class="form-group">
+                    <label for="unit-base">Base</label>
+                    <select id="unit-base" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="unit-type">Unit Type</label>
+                    <input type="text" id="unit-type" placeholder="e.g., Infantry" required>
+                </div>
+                <div class="form-group">
+                    <label for="unit-strength">Strength</label>
+                    <input type="number" id="unit-strength" placeholder="e.g., 450" required>
+                </div>
+                <div class="form-group">
+                    <label for="unit-status">Status</label>
+                    <select id="unit-status" required>
+                        <option value="Active">Active</option>
+                        <option value="Training">Training</option>
+                        <option value="Retired">Retired</option>
+                    </select>
+                </div>
+                <div class="form-actions" style="grid-column: span 2; display: flex; gap: 12px; justify-content: flex-end;">
+                    <button type="submit" class="btn btn-primary">Save Unit</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-unit-form">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mission Form Modal -->
+    <div id="mission-form-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="mission-form-title">Create Mission</h4>
+                <button class="close-btn" id="close-mission-form">&times;</button>
+            </div>
+            <form id="mission-form" class="form-grid">
+                <input type="hidden" id="mission-id">
+                <div class="form-group">
+                    <label for="mission-name">Mission Name</label>
+                    <input type="text" id="mission-name" placeholder="e.g., Operation Eagle" required>
+                </div>
+                <div class="form-group">
+                    <label for="mission-objective">Objective</label>
+                    <input type="text" id="mission-objective" placeholder="e.g., Reconnaissance" required>
+                </div>
+                <div class="form-group">
+                    <label for="mission-status">Status</label>
+                    <select id="mission-status" required>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mission-priority">Priority</label>
+                    <select id="mission-priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mission-start-date">Start Date</label>
+                    <input type="date" id="mission-start-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="mission-end-date">End Date</label>
+                    <input type="date" id="mission-end-date">
+                </div>
+                <div class="form-group">
+                    <label for="mission-unit">Assigned Unit</label>
+                    <select id="mission-unit" required></select>
+                </div>
+                <div class="form-actions" style="grid-column: span 2; display: flex; gap: 12px; justify-content: flex-end;">
+                    <button type="submit" class="btn btn-primary">Save Mission</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-mission-form">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supplies Page -->
+    <template id="supplies-template">
+        <div class="page-header">
+            <h3>Supplies Management</h3>
+            <button class="btn btn-primary" id="add-supply-btn">+ Add Supply</button>
+        </div>
+
+        <div class="page-content">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Supply ID</th>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Location</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="supplies-table">
+                    <tr>
+                        <td colspan="6" class="no-data">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <!-- Threats Page -->
+    <template id="threats-template">
+        <div class="page-header">
+            <h3>Threat Monitoring</h3>
+            <button class="btn btn-primary" id="add-threat-btn">+ Log Threat</button>
+        </div>
+
+        <div class="page-content">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Threat ID</th>
+                        <th>Type</th>
+                        <th>Level</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="threats-table">
+                    <tr>
+                        <td colspan="6" class="no-data">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

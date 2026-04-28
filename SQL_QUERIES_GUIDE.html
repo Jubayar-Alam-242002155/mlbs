@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBS - Complete SQL Queries Guide (66 Queries)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #1a5490;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            border-bottom: 3px solid #1a5490;
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .toc {
+            background: #f0f7ff;
+            padding: 20px;
+            border-left: 4px solid #1a5490;
+            margin-bottom: 40px;
+            border-radius: 5px;
+        }
+        
+        .toc h2 {
+            color: #1a5490;
+            margin-bottom: 15px;
+        }
+        
+        .toc-list {
+            columns: 2;
+            column-gap: 30px;
+        }
+        
+        .toc-list li {
+            margin-bottom: 8px;
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .toc-list li:before {
+            content: "▸ ";
+            color: #1a5490;
+            font-weight: bold;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            color: #1a5490;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #1a5490;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        
+        .query-block {
+            background: #f9f9f9;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            page-break-inside: avoid;
+        }
+        
+        .query-number {
+            display: inline-block;
+            background: #1a5490;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+        
+        .query-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1a5490;
+            margin-bottom: 10px;
+        }
+        
+        .query-code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .query-description {
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+        
+        .learning-points {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 3px;
+            font-size: 0.95em;
+        }
+        
+        .learning-points strong {
+            display: block;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+        
+        .use-case {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 3px;
+            font-size: 0.95em;
+        }
+        
+        .use-case strong {
+            display: block;
+            color: #155724;
+            margin-bottom: 5px;
+        }
+        
+        .pattern-tag {
+            display: inline-block;
+            background: #e7f3ff;
+            color: #004085;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 5px;
+            margin-top: 10px;
+        }
+        
+        .summary-box {
+            background: #e8f4f8;
+            border: 2px solid #1a5490;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-box h3 {
+            color: #1a5490;
+            margin-bottom: 10px;
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1a5490;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .trigger-highlight {
+            background: #fff3cd;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #856404;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #f0f7ff;
+            color: #1a5490;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .badge-ddl { background: #e3f2fd; color: #1565c0; }
+        .badge-dml { background: #f3e5f5; color: #6a1b9a; }
+        .badge-query { background: #e8f5e9; color: #2e7d32; }
+        .badge-aggregate { background: #fff3e0; color: #e65100; }
+        .badge-trigger { background: #fce4ec; color: #c2185b; }
+        
+        @media print {
+            body { background: white; }
+            .container { box-shadow: none; }
+            .section { page-break-inside: avoid; }
+            a { color: #1a5490; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗄️ Military Logistics & Tactical Decision Support System</h1>
+        <p class="subtitle">Complete SQL Queries Reference Guide - 66 Queries</p>
+        
+        <div class="summary-box">
+            <h3>📊 Summary</h3>
+            <div class="summary-stats">
+                <div class="stat">
+                    <div class="stat-value">66</div>
+                    <div class="stat-label">Total Queries</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">50</div>
+                    <div class="stat-label">Original (50_queries)</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">Active Triggers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">10</div>
+                    <div class="stat-label">Trigger Queries</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">20+</div>
+                    <div class="stat-label">SQL Patterns</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="toc">
+            <h2>📋 Table of Contents</h2>
+            <ul class="toc-list">
+                <li>Section 1: Database & Table Management (Queries 1-17)</li>
+                <li>Section 2: Basic SELECT Queries (Queries 18-26)</li>
+                <li>Section 3: WHERE Conditions & Filters (Queries 27-39)</li>
+                <li>Section 4: Sorting & Limiting (Queries 40-41)</li>
+                <li>Section 5: Aggregate Functions (Queries 42-46)</li>
+                <li>Section 6: Grouping & Joining (Queries 47-50)</li>
+                <li>Section 7: Trigger Setup (Queries 51-60)</li>
+                <li>Section 8: Trigger Data Views (Queries 61-66)</li>
+            </ul>
+        </div>
+        
+        <!-- SECTION 1 -->
+        <div class="section">
+            <div class="section-title">Section 1: Database & Table Management</div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #1</span>
+                <div class="query-title">CREATE DATABASE</div>
+                <div class="query-code">CREATE DATABASE IF NOT EXISTS mlbs_db;</div>
+                <div class="query-description">Creates the main database for the Military Logistics system. The IF NOT EXISTS clause prevents errors if database already exists.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Database</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Database creation, naming conventions, idempotent queries (safe to run multiple times)
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Initial project setup, environment provisioning, disaster recovery
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #2</span>
+                <div class="query-title">USE DATABASE</div>
+                <div class="query-code">USE mlbs_db;</div>
+                <div class="query-description">Selects the database context for subsequent queries. All following queries operate on this database.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Database</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Database context, query scope, multi-database environments
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Switching between development/test/production databases
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #3</span>
+                <div class="query-title">CREATE TABLE (Bases)</div>
+                <div class="query-code">CREATE TABLE IF NOT EXISTS bases (
+    base_id INT PRIMARY KEY AUTO_INCREMENT,
+    base_name VARCHAR(100) NOT NULL,
+    location VARCHAR(200) NOT NULL,
+    commander VARCHAR(100),
+    personnel_strength INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);</div>
+                <div class="query-description">Creates the bases table to store military base information. Includes automatic timestamp management with DEFAULT and ON UPDATE clauses.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Table Creation</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Table structure, data types (INT, VARCHAR, TIMESTAMP), constraints (PRIMARY KEY, NOT NULL), auto-increment, default values, timestamp automation
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Schema design, database normalization, data integrity
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #4</span>
+                <div class="query-title">DESCRIBE TABLE</div>
+                <div class="query-code">DESCRIBE bases;</div>
+                <div class="query-description">Shows the structure of the bases table, displaying all columns, data types, keys, and constraints. Useful for schema inspection.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Inspection</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Schema inspection, table metadata, column properties
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Database documentation, schema verification, ORM configuration
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #5</span>
+                <div class="query-title">DROP TABLE</div>
+                <div class="query-code">DROP TABLE IF EXISTS temp_example;</div>
+                <div class="query-description">Deletes a table and all its data. The IF EXISTS clause prevents errors if table doesn't exist. Use with caution!</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Destructive</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Table deletion, data cleanup, conditional drops
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Cleaning up temporary tables, database reset, removing obsolete structures
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #6</span>
+                <div class="query-title">DROP DATABASE</div>
+                <div class="query-code">DROP DATABASE IF EXISTS temp_db;</div>
+                <div class="query-description">Deletes an entire database including all tables and data. Extremely destructive - use only for cleanup.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Destructive</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Database deletion, cascading deletes, irreversible operations
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Test environment cleanup, backup restoration
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #12</span>
+                <div class="query-title">ALTER TABLE - ADD COLUMN</div>
+                <div class="query-code">ALTER TABLE units
+ADD COLUMN readiness_status VARCHAR(50) DEFAULT 'Ready';</div>
+                <div class="query-description">Adds a new column to existing table. Can specify default value and constraints for new column.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Schema Modification</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Schema evolution, backward-compatible changes, default values
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Feature expansion, adding new attributes without recreating table
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #13</span>
+                <div class="query-title">ALTER TABLE - DROP COLUMN</div>
+                <div class="query-code">ALTER TABLE units
+DROP COLUMN readiness_status;</div>
+                <div class="query-description">Removes a column from table. Data in this column is permanently deleted.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Schema Modification</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Column removal, data loss implications, schema cleanup
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Removing unused columns, database cleanup, schema optimization
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #14</span>
+                <div class="query-title">ALTER TABLE - MODIFY COLUMN</div>
+                <div class="query-code">ALTER TABLE supplies
+MODIFY COLUMN unit_of_measurement VARCHAR(100);</div>
+                <div class="query-description">Changes properties of existing column (data type, size, constraints). Useful for expanding column size or changing constraints.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Schema Modification</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Column type changes, constraint modifications, data compatibility
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Expanding field size, changing data types, adding constraints
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #15</span>
+                <div class="query-title">ALTER TABLE - CHANGE COLUMN NAME</div>
+                <div class="query-code">ALTER TABLE bases
+CHANGE COLUMN commander base_commander VARCHAR(100);</div>
+                <div class="query-description">Renames a column and can change its definition. More powerful than MODIFY - allows full redefinition.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Schema Modification</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Column renaming, semantic clarity, backward compatibility concerns
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Improving naming clarity, fixing naming mistakes, refactoring
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #16</span>
+                <div class="query-title">ALTER TABLE - ADD MULTIPLE COLUMNS</div>
+                <div class="query-code">ALTER TABLE threats
+ADD COLUMN status_source VARCHAR(100),
+ADD COLUMN reported_by VARCHAR(100);</div>
+                <div class="query-description">Adds multiple columns in single statement. More efficient than multiple ADD COLUMN statements.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Schema Modification</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Batch schema changes, efficiency, transaction handling
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Feature rollout with multiple new fields, schema expansion
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #17</span>
+                <div class="query-title">ALTER TABLE - DROP MULTIPLE COLUMNS</div>
+                <div class="query-code">ALTER TABLE threats
+DROP COLUMN status_source,
+DROP COLUMN reported_by;</div>
+                <div class="query-description">Removes multiple columns in single statement. Used to clean up experimental or deprecated columns.</div>
+                <div class="pattern-tag">DDL</div>
+                <div class="pattern-tag">Schema Modification</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Batch deletions, column cleanup, schema optimization
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Removing failed features, database cleanup, schema consolidation
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 2 -->
+        <div class="section">
+            <div class="section-title">Section 2: Basic SELECT Queries</div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #18</span>
+                <div class="query-title">SELECT ALL Columns</div>
+                <div class="query-code">SELECT * FROM bases;</div>
+                <div class="query-description">Retrieves all rows and all columns from the bases table. Asterisk (*) is wildcard for all columns.</div>
+                <div class="pattern-tag">SELECT</div>
+                <div class="pattern-tag">Basic Query</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Basic SELECT syntax, wildcard usage, table scanning
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Initial data exploration, data dumps, testing queries
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #19</span>
+                <div class="query-title">SELECT Specific Columns</div>
+                <div class="query-code">SELECT base_name, location, commander FROM bases;</div>
+                <div class="query-description">Retrieves only specified columns instead of all. More efficient and returns only needed data. Column order can be customized.</div>
+                <div class="pattern-tag">SELECT</div>
+                <div class="pattern-tag">Projection</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Column projection, efficiency (reducing data transfer), data hiding
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> API responses, reporting, security (hiding sensitive columns)
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #20</span>
+                <div class="query-title">SELECT DISTINCT</div>
+                <div class="query-code">SELECT DISTINCT status FROM missions;</div>
+                <div class="query-description">Returns unique values only, eliminating duplicates. Useful for finding all unique status values in missions.</div>
+                <div class="pattern-tag">SELECT</div>
+                <div class="pattern-tag">Deduplication</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Duplicate removal, unique value discovery, data profiling
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Finding all possible status values, dropdown options generation, data validation
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #21</span>
+                <div class="query-title">SELECT with PRIMARY KEY Condition</div>
+                <div class="query-code">SELECT * FROM units WHERE unit_id = 2;</div>
+                <div class="query-description">Retrieves single row by primary key. Most efficient single-record lookup since unit_id is indexed.</div>
+                <div class="pattern-tag">SELECT</div>
+                <div class="pattern-tag">Indexed Query</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Primary key lookups, indexed queries, O(1) performance
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Fetching specific records by ID, detail pages, single record operations
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #22-31</span>
+                <div class="query-title">WHERE with Comparison Operators</div>
+                <div class="query-code">-- Query #22: WHERE (NUMERIC CONDITION)
+SELECT * FROM units WHERE personnel_strength > 300;
+
+-- Query #23: WHERE (STRING CONDITION)
+SELECT * FROM supplies WHERE item_name = 'MRE Rations';
+
+-- Query #24: WHERE USING =
+SELECT * FROM bases WHERE location = 'Texas, USA';
+
+-- Query #25: WHERE USING >
+SELECT * FROM supplies WHERE quantity > 5000;
+
+-- Query #26: WHERE USING <
+SELECT * FROM supplies WHERE quantity < 10000;
+
+-- Query #27: WHERE USING >=
+SELECT * FROM bases WHERE personnel_strength >= 5000;
+
+-- Query #28: WHERE USING <=
+SELECT * FROM bases WHERE personnel_strength <= 5000;
+
+-- Query #29: WHERE USING <> (NOT EQUAL)
+SELECT * FROM missions WHERE status <> 'Completed';</div>
+                <div class="query-description">Demonstrates all basic comparison operators: = (equal), > (greater), < (less), >= (greater or equal), <= (less or equal), <> (not equal). Work with both numeric and string values.</div>
+                <div class="pattern-tag">WHERE</div>
+                <div class="pattern-tag">Filtering</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Comparison operators, WHERE clause, row filtering, type coercion
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Numeric ranges (strength, quantity), string matching, status filters, date comparisons
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #30</span>
+                <div class="query-title">WHERE with AND</div>
+                <div class="query-code">SELECT * FROM units
+WHERE status = 'Active' AND unit_type = 'Infantry';</div>
+                <div class="query-description">Combines multiple conditions with AND operator. Both conditions must be true for row to match. Creates AND logic gates in filters.</div>
+                <div class="pattern-tag">WHERE</div>
+                <div class="pattern-tag">Compound Filter</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Compound conditions, Boolean logic (AND), multiple constraints
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Finding active infantry units, combining status + type filters, advanced search
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #31</span>
+                <div class="query-title">WHERE with OR</div>
+                <div class="query-code">SELECT * FROM units
+WHERE status = 'Active' OR unit_type = 'Medical';</div>
+                <div class="query-description">Combines multiple conditions with OR operator. Either condition can be true. Creates OR logic gates.</div>
+                <div class="pattern-tag">WHERE</div>
+                <div class="pattern-tag">Compound Filter</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Compound conditions, Boolean logic (OR), alternative conditions
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Finding active units OR medical units, multi-status searches
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #32</span>
+                <div class="query-title">WHERE with NOT</div>
+                <div class="query-code">SELECT * FROM missions WHERE NOT status = 'Completed';</div>
+                <div class="query-description">Negates a condition using NOT operator. Returns rows where status is anything except 'Completed'. Same as using <></div>
+                <div class="pattern-tag">WHERE</div>
+                <div class="pattern-tag">Negation</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Negation operator, inverse logic, exclusion filters
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Finding incomplete missions, excluding certain statuses, inverse filters
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #33</span>
+                <div class="query-title">WHERE with Combined AND + OR</div>
+                <div class="query-code">SELECT * FROM missions
+WHERE (status = 'Pending' OR status = 'In Progress')
+AND priority = 'High';</div>
+                <div class="query-description">Combines AND and OR operators with parentheses for clarity. Complex filtering with multiple criteria. Parentheses control operator precedence.</div>
+                <div class="pattern-tag">WHERE</div>
+                <div class="pattern-tag">Complex Filter</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Operator precedence, parentheses grouping, complex Boolean logic
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Finding high-priority active missions, complex business rules, advanced search filters
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 3 -->
+        <div class="section">
+            <div class="section-title">Section 3: Advanced WHERE Conditions & Filters</div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #34</span>
+                <div class="query-title">BETWEEN - Range Filtering</div>
+                <div class="query-code">SELECT * FROM supplies WHERE quantity BETWEEN 1000 AND 10000;</div>
+                <div class="query-description">Returns rows where column value falls within specified range (inclusive). More readable than using >= AND <=</div>
+                <div class="pattern-tag">WHERE</div>
+                <div class="pattern-tag">Range Filter</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Range queries, inclusive bounds, readability improvements
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Supply quantities within budget, date ranges, score ranges, inventory thresholds
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #35</span>
+                <div class="query-title">NOT BETWEEN</div>
+                <div class="query-code">SELECT * FROM supplies WHERE quantity NOT BETWEEN 5000 AND 9000;</div>
+                <div class="query-description">Returns rows outside the specified range. Inverse of BETWEEN. Useful for finding outliers.</div>
+                <div class="pattern-tag">WHERE</div>
+                <div class="pattern-tag">Range Filter</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Inverted ranges, outlier detection, exclusion ranges
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Finding unusual quantities, inventory anomalies, out-of-normal supplies
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #36</span>
+                <div class="query-title">IN - Multiple Value Matching</div>
+                <div class="query-code">SELECT * FROM bases WHERE location IN ('Texas, USA', 'Virginia, USA');</div>
+                <div class="query-description">Returns rows matching any value in list. More readable than using multiple OR conditions. Creates efficient multi-value filters.</div>
+                <div class="pattern-tag">WHERE</div>
+                <div class="pattern-tag">List Filter</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> List filtering, IN operator, dynamic value lists, readability
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Multi-location searches, category filters, user permission checks
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #37</span>
+                <div class="query-title">NOT IN</div>
+                <div class="query-code">SELECT * FROM bases WHERE location NOT IN ('Texas, USA', 'Virginia, USA');</div>
+                <div class="query-description">Returns rows that DON'T match values in list. Inverse of IN operator. Excludes specific values.</div>
+                <div class="pattern-tag">WHERE</div>
+                <div class="pattern-tag">List Filter</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Exclusion lists, inverted filters, set differences
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Excluding certain bases, filtering out blocked categories, access control
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #38</span>
+                <div class="query-title">LIKE - Pattern Matching</div>
+                <div class="query-code">SELECT * FROM threats WHERE threat_type LIKE '%Cyber%';</div>
+                <div class="query-description">Pattern matching with wildcards. % matches any characters. Useful for text search. Case-insensitive by default.</div>
+                <div class="pattern-tag">WHERE</div>
+                <div class="pattern-tag">Text Search</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Pattern matching, wildcards (%), text search, LIKE syntax variations
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Search functionality, autocomplete, text filtering, partial matching
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 4 -->
+        <div class="section">
+            <div class="section-title">Section 4: Sorting & Limiting Results</div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #39</span>
+                <div class="query-title">LIMIT - Row Count Limiting</div>
+                <div class="query-code">SELECT * FROM units LIMIT 5;</div>
+                <div class="query-description">Returns only first N rows. Essential for pagination, preventing large result sets, improving performance.</div>
+                <div class="pattern-tag">SELECT</div>
+                <div class="pattern-tag">Result Control</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Result limiting, pagination, performance optimization
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Pagination (LIMIT 10 OFFSET 20), loading first 5 recent items, preview data
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #40</span>
+                <div class="query-title">ORDER BY ASC - Ascending Sort</div>
+                <div class="query-code">SELECT * FROM bases ORDER BY base_name ASC;</div>
+                <div class="query-description">Sorts results in ascending (A-Z, 0-9, oldest-newest) order. ASC is default, can be omitted.</div>
+                <div class="pattern-tag">SELECT</div>
+                <div class="pattern-tag">Sorting</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Sorting, ascending order, default sort behavior
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Alphabetical base listing, chronological reports, ascending rankings
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #41</span>
+                <div class="query-title">ORDER BY DESC - Descending Sort</div>
+                <div class="query-code">SELECT * FROM bases ORDER BY base_name DESC;</div>
+                <div class="query-description">Sorts results in descending (Z-A, 9-0, newest-oldest) order. Opposite of ASC.</div>
+                <div class="pattern-tag">SELECT</div>
+                <div class="pattern-tag">Sorting</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Descending sort, reverse ordering, recency prioritization
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Recent items first (news, logs), highest to lowest (scores), reverse alphabetical
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 5 -->
+        <div class="section">
+            <div class="section-title">Section 5: Aggregate Functions</div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #42</span>
+                <div class="query-title">COUNT() - Count Rows</div>
+                <div class="query-code">SELECT COUNT(*) AS total_bases FROM bases;</div>
+                <div class="query-description">Returns number of rows matching criteria. COUNT(*) counts all rows, COUNT(column) ignores NULLs. Alias (AS) names result column.</div>
+                <div class="pattern-tag">Aggregate</div>
+                <div class="pattern-tag">Summary</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Aggregate functions, COUNT variants, aliasing, NULL handling
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Dashboard totals, record counting, statistics, existence checks
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #43</span>
+                <div class="query-title">SUM() - Sum Values</div>
+                <div class="query-code">SELECT SUM(personnel_strength) AS total_personnel FROM units;</div>
+                <div class="query-description">Returns sum of numeric column values. Useful for totals, budgets, inventory counts. Ignores NULLs.</div>
+                <div class="pattern-tag">Aggregate</div>
+                <div class="pattern-tag">Math</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> SUM function, numeric aggregation, NULL handling in sums
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Total personnel strength, inventory totals, budget summaries
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #44</span>
+                <div class="query-title">AVG() - Average Value</div>
+                <div class="query-code">SELECT AVG(personnel_strength) AS avg_strength FROM units;</div>
+                <div class="query-description">Returns average (mean) of numeric column. Calculates: SUM / COUNT. Useful for statistics, benchmarking.</div>
+                <div class="pattern-tag">Aggregate</div>
+                <div class="pattern-tag">Math</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> AVG function, statistical analysis, mean calculation
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Average unit strength, performance metrics, statistical analysis
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #45</span>
+                <div class="query-title">MIN() - Minimum Value</div>
+                <div class="query-code">SELECT MIN(quantity) AS smallest_supply FROM supplies;</div>
+                <div class="query-description">Returns smallest value in column. Works with numeric and date values. Useful for finding minimums, thresholds.</div>
+                <div class="pattern-tag">Aggregate</div>
+                <div class="pattern-tag">Math</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> MIN function, finding smallest values, range calculations
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Minimum stock levels, lowest prices, earliest dates
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #46</span>
+                <div class="query-title">MAX() - Maximum Value</div>
+                <div class="query-code">SELECT MAX(quantity) AS largest_supply FROM supplies;</div>
+                <div class="query-description">Returns largest value in column. Opposite of MIN(). Useful for finding peaks, ceilings, maximums.</div>
+                <div class="pattern-tag">Aggregate</div>
+                <div class="pattern-tag">Math</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> MAX function, finding largest values, range calculations
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Maximum capacity, highest inventory level, latest dates
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 6 -->
+        <div class="section">
+            <div class="section-title">Section 6: Grouping & Joining Data</div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #47</span>
+                <div class="query-title">GROUP BY - Data Grouping</div>
+                <div class="query-code">SELECT base_id, COUNT(*) AS unit_count
+FROM units
+GROUP BY base_id;</div>
+                <div class="query-description">Groups rows by specified column(s), then applies aggregate functions per group. Creates summaries by category. Essential for reporting.</div>
+                <div class="pattern-tag">GROUP BY</div>
+                <div class="pattern-tag">Aggregation</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> GROUP BY clause, data grouping, per-group aggregates, HAVING clause alternatives
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Units per base, supply counts per location, revenue per customer
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #48</span>
+                <div class="query-title">GROUP BY with HAVING</div>
+                <div class="query-code">SELECT assigned_unit_id, COUNT(*) AS mission_count
+FROM missions
+GROUP BY assigned_unit_id
+HAVING COUNT(*) > 1;</div>
+                <div class="query-description">GROUP BY creates groups, HAVING filters those groups. WHERE filters before grouping, HAVING filters after grouping.</div>
+                <div class="pattern-tag">GROUP BY</div>
+                <div class="pattern-tag">Filtering</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> HAVING clause, post-grouping filtering, distinction between WHERE and HAVING
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Units with multiple missions, customers with multiple orders, high-volume categories
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #49</span>
+                <div class="query-title">INNER JOIN</div>
+                <div class="query-code">SELECT b.base_name, u.unit_name
+FROM bases b
+INNER JOIN units u ON b.base_id = u.base_id;</div>
+                <div class="query-description">Joins tables, returning only rows with matches in BOTH tables. Only returns bases that have units. Most common join.</div>
+                <div class="pattern-tag">JOIN</div>
+                <div class="pattern-tag">Relationships</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> INNER JOIN, table aliases (b, u), join conditions (ON), relationship traversal
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Units with their base info, orders with customers, missions with assigned units
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #50</span>
+                <div class="query-title">LEFT JOIN</div>
+                <div class="query-code">SELECT b.base_name, u.unit_name
+FROM bases b
+LEFT JOIN units u ON b.base_id = u.base_id;</div>
+                <div class="query-description">Joins tables, returning ALL rows from left table, plus matches from right table. Keeps bases even without units (NULL in unit columns). Essential for optional relationships.</div>
+                <div class="pattern-tag">JOIN</div>
+                <div class="pattern-tag">Outer Join</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> LEFT JOIN, outer joins, NULL values in joins, unmatched rows
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> All bases (some without units), all customers (some with no orders), count relationships
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 7 -->
+        <div class="section">
+            <div class="section-title">Section 7: Trigger Setup & Automation</div>
+            <p style="margin-bottom: 20px; padding: 15px; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 3px;">
+                <strong>⚡ TRIGGERS:</strong> Database-level triggers automatically execute SQL code when data changes. They run at INSERT, UPDATE, or DELETE events, enabling business logic enforcement at the database level.
+            </p>
+            
+            <div class="query-block">
+                <span class="query-number">Query #51</span>
+                <div class="query-title">CREATE TABLE - Supply Alerts</div>
+                <div class="query-code">CREATE TABLE IF NOT EXISTS supply_alerts (
+    alert_id INT PRIMARY KEY AUTO_INCREMENT,
+    supply_id INT NOT NULL,
+    item_name VARCHAR(255),
+    current_quantity INT,
+    reorder_level INT,
+    alert_type VARCHAR(50),
+    alert_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (supply_id) REFERENCES supplies(supply_id)
+);</div>
+                <div class="query-description">Creates table to store automatic alerts triggered when supplies fall below reorder level. FOREIGN KEY links to supplies table.</div>
+                <div class="pattern-tag">Trigger Support</div>
+                <div class="pattern-tag">Audit Table</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Supporting audit tables, foreign key relationships, timestamp automation
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Supply chain alerts, inventory notifications, audit trails
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #52</span>
+                <div class="query-title"><span class="trigger-highlight">TRIGGER</span> - Low Stock Alert on UPDATE</div>
+                <div class="query-code">CREATE TRIGGER trigger_low_stock_alert
+AFTER UPDATE ON supplies
+FOR EACH ROW
+BEGIN
+    IF NEW.quantity < NEW.reorder_level THEN
+        INSERT INTO supply_alerts (supply_id, item_name, current_quantity, reorder_level, alert_type)
+        VALUES (NEW.supply_id, NEW.item_name, NEW.quantity, NEW.reorder_level, 'LOW_STOCK');
+    END IF;
+END;</div>
+                <div class="query-description">Automatically logs alert when supply quantity drops below reorder level on UPDATE. Fires AFTER the update completes. NEW references updated values.</div>
+                <div class="pattern-tag">Trigger</div>
+                <div class="pattern-tag">Business Logic</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Trigger syntax, AFTER UPDATE events, conditional logic (IF), NEW/OLD values
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Auto-alert on low stock, inventory management, supply chain notifications
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #53</span>
+                <div class="query-title"><span class="trigger-highlight">TRIGGER</span> - Low Stock Alert on INSERT</div>
+                <div class="query-code">CREATE TRIGGER trigger_low_stock_insert
+AFTER INSERT ON supplies
+FOR EACH ROW
+BEGIN
+    IF NEW.quantity < NEW.reorder_level THEN
+        INSERT INTO supply_alerts (supply_id, item_name, current_quantity, reorder_level, alert_type)
+        VALUES (NEW.supply_id, NEW.item_name, NEW.quantity, NEW.reorder_level, 'LOW_STOCK');
+    END IF;
+END;</div>
+                <div class="query-description">Automatically logs alert when new supply is added with quantity below reorder level. Fires AFTER INSERT completes.</div>
+                <div class="pattern-tag">Trigger</div>
+                <div class="pattern-tag">Business Logic</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> AFTER INSERT triggers, initialization validation, data quality enforcement
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Validation on new items, initial quality checks, data consistency
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #54</span>
+                <div class="query-title">CREATE TABLE - Mission History</div>
+                <div class="query-code">CREATE TABLE IF NOT EXISTS mission_history (
+    history_id INT PRIMARY KEY AUTO_INCREMENT,
+    mission_id INT NOT NULL,
+    old_status VARCHAR(50),
+    new_status VARCHAR(50),
+    old_priority VARCHAR(50),
+    new_priority VARCHAR(50),
+    changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (mission_id) REFERENCES missions(mission_id)
+);</div>
+                <div class="query-description">Audit table that tracks all changes to mission status and priority. Creates complete change history for compliance and debugging.</div>
+                <div class="pattern-tag">Trigger Support</div>
+                <div class="pattern-tag">Audit Table</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Change tracking, audit trails, temporal data, compliance logging
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Mission status workflow tracking, compliance audit, change history, debugging
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #55</span>
+                <div class="query-title"><span class="trigger-highlight">TRIGGER</span> - Mission Status Change Logging</div>
+                <div class="query-code">CREATE TRIGGER trigger_mission_status_change
+BEFORE UPDATE ON missions
+FOR EACH ROW
+BEGIN
+    IF OLD.status != NEW.status OR OLD.priority != NEW.priority THEN
+        INSERT INTO mission_history (mission_id, old_status, new_status, old_priority, new_priority)
+        VALUES (NEW.mission_id, OLD.status, NEW.status, OLD.priority, NEW.priority);
+    END IF;
+END;</div>
+                <div class="query-description">Logs mission changes BEFORE update happens. Captures OLD (before) and NEW (after) values. Only logs if values actually changed.</div>
+                <div class="pattern-tag">Trigger</div>
+                <div class="pattern-tag">Audit</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> BEFORE UPDATE triggers, OLD values, change detection (OLD != NEW), audit trail automation
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Workflow tracking (Pending→In Progress→Completed), compliance logging, change history
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #56</span>
+                <div class="query-title">CREATE TABLE - Threat History</div>
+                <div class="query-code">CREATE TABLE IF NOT EXISTS threat_history (
+    history_id INT PRIMARY KEY AUTO_INCREMENT,
+    threat_id INT NOT NULL,
+    old_threat_level VARCHAR(50),
+    new_threat_level VARCHAR(50),
+    old_status VARCHAR(50),
+    new_status VARCHAR(50),
+    changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (threat_id) REFERENCES threats(threat_id)
+);</div>
+                <div class="query-description">Audit table tracking threat escalations and status changes. Critical for security monitoring and incident response.</div>
+                <div class="pattern-tag">Trigger Support</div>
+                <div class="pattern-tag">Security Audit</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Security logging, escalation tracking, incident management
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Threat escalations, security incidents, incident investigation
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #57</span>
+                <div class="query-title"><span class="trigger-highlight">TRIGGER</span> - Threat Level Change Logging</div>
+                <div class="query-code">CREATE TRIGGER trigger_threat_level_change
+BEFORE UPDATE ON threats
+FOR EACH ROW
+BEGIN
+    IF OLD.threat_level != NEW.threat_level OR OLD.status != NEW.status THEN
+        INSERT INTO threat_history (threat_id, old_threat_level, new_threat_level, old_status, new_status)
+        VALUES (NEW.threat_id, OLD.threat_level, NEW.threat_level, OLD.status, NEW.status);
+    END IF;
+END;</div>
+                <div class="query-description">Logs threat escalations/de-escalations. Captures both threat level (Critical, High, Medium) and status (Active, Resolved) changes.</div>
+                <div class="pattern-tag">Trigger</div>
+                <div class="pattern-tag">Security</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Security automation, threat monitoring, escalation tracking
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Security incident tracking, threat analysis, escalation management
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #58-60</span>
+                <div class="query-title"><span class="trigger-highlight">TRIGGERS</span> - Auto-Timestamp Updates</div>
+                <div class="query-code">-- Query #58
+CREATE TRIGGER trigger_bases_timestamp
+BEFORE UPDATE ON bases
+FOR EACH ROW
+SET NEW.updated_at = CURRENT_TIMESTAMP;
+
+-- Query #59
+CREATE TRIGGER trigger_units_timestamp
+BEFORE UPDATE ON units
+FOR EACH ROW
+SET NEW.updated_at = CURRENT_TIMESTAMP;
+
+-- Query #60
+CREATE TRIGGER trigger_missions_timestamp
+BEFORE UPDATE ON missions
+FOR EACH ROW
+SET NEW.updated_at = CURRENT_TIMESTAMP;</div>
+                <div class="query-description">Three triggers that automatically update the updated_at timestamp whenever any record in bases, units, or missions table is modified. Ensures accurate last-modified tracking.</div>
+                <div class="pattern-tag">Trigger</div>
+                <div class="pattern-tag">Maintenance</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> SET keyword in triggers, timestamp automation, maintenance automation
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Tracking when records were last modified, sorting by recency, compliance timestamping
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 8 -->
+        <div class="section">
+            <div class="section-title">Section 8: Trigger Data Viewing Queries</div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #61</span>
+                <div class="query-title">View All Supply Alerts</div>
+                <div class="query-code">SELECT * FROM supply_alerts ORDER BY alert_date DESC;</div>
+                <div class="query-description">Retrieves all supply alerts logged by triggers, ordered by most recent first. Shows item name, quantity, reorder level.</div>
+                <div class="pattern-tag">Query</div>
+                <div class="pattern-tag">Audit View</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Viewing audit data, temporal ordering, alert monitoring
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Supply dashboard, alert history, inventory management
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #62</span>
+                <div class="query-title">View All Mission History</div>
+                <div class="query-code">SELECT * FROM mission_history ORDER BY changed_at DESC;</div>
+                <div class="query-description">Displays all mission status changes in reverse chronological order. Complete audit trail of mission workflow.</div>
+                <div class="pattern-tag">Query</div>
+                <div class="pattern-tag">Audit View</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Audit trail visualization, workflow tracking, change history
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Mission workflow analysis, compliance reporting, debugging status issues
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #63</span>
+                <div class="query-title">View All Threat History</div>
+                <div class="query-code">SELECT * FROM threat_history ORDER BY changed_at DESC;</div>
+                <div class="query-description">Shows all threat escalations and status changes in reverse chronological order. Critical for security incident investigation.</div>
+                <div class="pattern-tag">Query</div>
+                <div class="pattern-tag">Security Audit</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Security monitoring, incident investigation, threat analysis
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Incident investigation, threat timeline, security analysis
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #64</span>
+                <div class="query-title">Find Supplies with Multiple Alerts</div>
+                <div class="query-code">SELECT supply_id, item_name, COUNT(*) as alert_count
+FROM supply_alerts
+GROUP BY supply_id
+HAVING alert_count > 1;</div>
+                <div class="query-description">Identifies supplies that have triggered multiple low-stock alerts. Groups by supply, counts alerts, filters for those with more than one alert. Helps identify chronic shortage items.</div>
+                <div class="pattern-tag">Query</div>
+                <div class="pattern-tag">Analytics</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> GROUP BY with HAVING, alert frequency analysis, problem identification
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Identifying problem supplies, chronic shortage items, reorder strategy
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #65</span>
+                <div class="query-title">View Recent Mission Changes (30 Days)</div>
+                <div class="query-code">SELECT * FROM mission_history
+WHERE changed_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)
+ORDER BY changed_at DESC;</div>
+                <div class="query-description">Shows mission changes from the past 30 days. Uses DATE_SUB() to calculate cutoff date, filters with >= date comparison, orders by recency.</div>
+                <div class="pattern-tag">Query</div>
+                <div class="pattern-tag">Time-based Filter</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> Date arithmetic, relative date filtering, DATE_SUB function, temporal queries
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Recent activity reports, trend analysis, status update summaries
+                </div>
+            </div>
+            
+            <div class="query-block">
+                <span class="query-number">Query #66</span>
+                <div class="query-title">View Threat Escalations</div>
+                <div class="query-code">SELECT * FROM threat_history
+WHERE new_threat_level IN ('Critical', 'High')
+ORDER BY changed_at DESC;</div>
+                <div class="query-description">Shows only threat escalations where level was upgraded to Critical or High. Uses IN clause to filter for dangerous threats. Essential for security monitoring.</div>
+                <div class="pattern-tag">Query</div>
+                <div class="pattern-tag">Security Alert</div>
+                <div class="learning-points">
+                    <strong>Learns:</strong> IN operator for multiple values, security-focused filtering, prioritization
+                </div>
+                <div class="use-case">
+                    <strong>Use Case:</strong> Security incidents, threat prioritization, escalation management
+                </div>
+            </div>
+        </div>
+        
+        <!-- SUMMARY -->
+        <div class="section">
+            <div class="section-title">📊 Complete Query Inventory Summary</div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Query Range</th>
+                        <th>Count</th>
+                        <th>Topics Covered</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="category-badge badge-ddl">DDL</span></td>
+                        <td>1-17</td>
+                        <td>17</td>
+                        <td>Database & Table Management, ALTER, CREATE, DROP</td>
+                    </tr>
+                    <tr>
+                        <td><span class="category-badge badge-query">SELECT</span></td>
+                        <td>18-26</td>
+                        <td>9</td>
+                        <td>Basic selection, projections, DISTINCT</td>
+                    </tr>
+                    <tr>
+                        <td><span class="category-badge badge-query">WHERE</span></td>
+                        <td>27-39</td>
+                        <td>13</td>
+                        <td>Filtering, operators, BETWEEN, IN, LIKE, logical operators</td>
+                    </tr>
+                    <tr>
+                        <td><span class="category-badge badge-query">ORDER/LIMIT</span></td>
+                        <td>40-41</td>
+                        <td>2</td>
+                        <td>Sorting, result limiting</td>
+                    </tr>
+                    <tr>
+                        <td><span class="category-badge badge-aggregate">AGGREGATE</span></td>
+                        <td>42-46</td>
+                        <td>5</td>
+                        <td>COUNT, SUM, AVG, MIN, MAX</td>
+                    </tr>
+                    <tr>
+                        <td><span class="category-badge badge-query">GROUP/JOIN</span></td>
+                        <td>47-50</td>
+                        <td>4</td>
+                        <td>GROUP BY, HAVING, INNER/LEFT JOIN</td>
+                    </tr>
+                    <tr>
+                        <td><span class="category-badge badge-trigger">TRIGGERS</span></td>
+                        <td>51-60</td>
+                        <td>10</td>
+                        <td>Trigger setup, audit tables, automation</td>
+                    </tr>
+                    <tr>
+                        <td><span class="category-badge badge-query">AUDIT VIEWS</span></td>
+                        <td>61-66</td>
+                        <td>6</td>
+                        <td>Viewing trigger data, analytics, date filtering</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 style="margin-top: 30px; color: #1a5490;">🎯 Key SQL Patterns Implemented</h3>
+            <ul style="columns: 2; column-gap: 30px;">
+                <li>✅ SELECT (all variations)</li>
+                <li>✅ INSERT (single & multiple rows)</li>
+                <li>✅ UPDATE (single & multiple columns)</li>
+                <li>✅ DELETE (with conditions)</li>
+                <li>✅ CREATE/ALTER TABLE</li>
+                <li>✅ DROP TABLE/DATABASE</li>
+                <li>✅ WHERE (=, >, <, >=, <=, <>)</li>
+                <li>✅ AND/OR/NOT logic</li>
+                <li>✅ BETWEEN range filtering</li>
+                <li>✅ IN/NOT IN lists</li>
+                <li>✅ LIKE pattern matching</li>
+                <li>✅ ORDER BY ASC/DESC</li>
+                <li>✅ LIMIT result limiting</li>
+                <li>✅ COUNT/SUM/AVG/MIN/MAX</li>
+                <li>✅ GROUP BY with HAVING</li>
+                <li>✅ INNER JOIN</li>
+                <li>✅ LEFT JOIN</li>
+                <li>✅ DISTINCT unique values</li>
+                <li>✅ TRIGGERS (BEFORE/AFTER)</li>
+                <li>✅ Date functions (NOW, DATE_SUB)</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>📚 <strong>MLBS - Complete SQL Queries Guide</strong></p>
+            <p>66 Queries | 20+ SQL Patterns | 6 Active Triggers</p>
+            <p>Generated for Educational & Reference Purposes</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">Last Updated: April 29, 2026</p>
+        </div>
+    </div>
+    
+    <script>
+        // Print-friendly functionality
+        window.addEventListener('load', function() {
+            console.log('PDF Guide loaded successfully. Use Ctrl+P or Cmd+P to print/save as PDF');
+        });
+    </script>
+</body>
+</html>
